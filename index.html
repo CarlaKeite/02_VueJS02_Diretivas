@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Atividade Vue JS - Diretivas</title>
+</head>
+<body>
+  <div id="app">
+    <h1>{{ titulo }}</h1>
+
+    <!-- Se autenticado -->
+    <div v-if="autenticado">
+      <p>Bem-vindo, {{ usuario.nome }}!</p>
+      <button @click="logout">Sair</button>
+    </div>
+
+    <!-- Se não autenticado -->
+    <div v-else>
+      <form @submit.prevent="login">
+        <input v-model="username" placeholder="Usuário" /><br />
+        <input v-model="password" type="password" placeholder="Senha" /><br />
+        <button type="submit">Entrar</button>
+      </form>
+      <p v-show="erro" style="color: red;">Usuário ou senha incorretos.</p>
+    </div>
+  </div>
+
+  <!-- VueJS -->
+  <script src="https://cdn.jsdelivr.net/npm/vue@2.7.14/dist/vue.js"></script>
+
+  <script>
+    new Vue({
+      el: '#app',
+      data: {
+        titulo: 'Login com Diretivas Vue.js',
+        autenticado: false,
+        usuario: {
+          nome: 'admin'
+        },
+        username: '',
+        password: '',
+        erro: false
+      },
+      methods: {
+        login() {
+          if (this.username === 'admin' && this.password === '123') {
+            this.autenticado = true;
+            this.erro = false;
+          } else {
+            this.erro = true;
+          }
+        },
+        logout() {
+          this.autenticado = false;
+          this.username = '';
+          this.password = '';
+          this.erro = false;
+        }
+      }
+    });
+  </script>
+</body>
+</html>
